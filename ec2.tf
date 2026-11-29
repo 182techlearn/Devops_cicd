@@ -82,10 +82,9 @@ resource "aws_instance" "windows_server" {
 
   # Required to grab the generated Windows password later
   get_password_data = true
-}
 
   tags = {
     Name        = "WindowsServer_wserver"
     Environment = "Dev"
   }
-}h
+}
