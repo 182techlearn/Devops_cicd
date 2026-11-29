@@ -66,3 +66,25 @@ resource "aws_instance" "eksbootstrap" {
     Owner       = "Silambu"
   }
 }
+
+
+resource "aws_instance" "windows_server" {
+  ami           = "ami-0e3d66c690eb97869"
+  instance_type = "t3.micro" 
+  key_name      = "sshkey-si"
+
+  # Allocate exactly 30GB to maximize the free tier storage tier
+  root_block_device {
+    volume_size           = 30
+    volume_type           = "gp3"
+    delete_on_termination = true
+  }
+
+  # Required to grab the generated Windows password later
+  get_password_data = true
+
+  tags = {
+    Name        = "WindowsServer_wserver"
+    Environment = "Dev"
+  }
+}
